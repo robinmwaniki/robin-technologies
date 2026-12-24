@@ -112,7 +112,12 @@ function App() {
         <section className="contact section-pad" id="contact">
           <div className="contact-orb" />
           <div className="section-kicker">06 — START SOMETHING</div>
-          <div className="contact-content"><h2>Have a challenge<br />worth <em>solving?</em></h2><p>Tell us what you’re working on. Let’s explore what thoughtful technology can make possible.</p><a className="button button-light" href="mailto:hello@robintechnologies.co.ke">Get in touch <ArrowUpRight size={17} /></a></div>
+          <div className="contact-content"><h2>Have a challenge<br />worth <em>solving?</em></h2><p>Tell us what you’re working on. Let’s explore what thoughtful technology can make possible.</p><a className="button button-light" href="mailto:robintechnologies254@gmail.com">Email Robin Technologies <ArrowUpRight size={17} /></a>
+            <div className="contact-channels" aria-label="Direct contact channels">
+              <a href="tel:+254110628542">Call +254 110 628 542</a>
+              <a href="https://wa.me/254110628542" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+            </div>
+            <p className="contact-availability">Nairobi, Kenya · Remote worldwide · Available 24 hours</p></div>
           <div className="contact-bottom"><span>OPEN TO IDEAS, PARTNERSHIPS & OPPORTUNITIES</span><span>KENYA · WORKING EVERYWHERE</span></div>
         </section>
       </main>

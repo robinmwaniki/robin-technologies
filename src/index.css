@@ -39,3 +39,11 @@
 /* Keep primary text links and brand navigation comfortable to activate. */
 .text-link,.scroll-cue,.brand{min-height:44px}
 .brand{min-width:44px}
+
+
+/* Confirmed business contact channels */
+.contact-channels{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px;position:relative;z-index:1}
+.contact-channels a{font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:#211d19;min-height:44px;display:inline-flex;align-items:center}
+.contact-channels a:hover{color:#fff}
+.contact-availability{position:relative;z-index:1;margin:8px 0 0;font-size:11px;letter-spacing:.04em;color:#211d19}
+@media(max-width:680px){.contact-channels{gap:4px 18px}.contact-availability{line-height:1.7}}
