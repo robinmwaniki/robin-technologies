@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Menu, X, Code2, BrainCircuit, ShieldCheck, Cloud, Lightbulb, Smartphone, Workflow, MonitorCog } from 'lucide-react';
 
 const services = [
@@ -22,23 +22,32 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
+
   return (
-    <div className="site-shell">
+    <div className="site-shell">\n      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Robin Technologies home" onClick={closeMenu}>
+        <a className="brand" href="#top" onClick={closeMenu}>
           <BrandMark />
           <span className="brand-wordmark"><strong>ROBIN</strong><span>TECHNOLOGIES</span></span>
         </a>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+        <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+        <nav id="primary-navigation" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
           {navItems.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let’s talk <ArrowUpRight size={15} /></a>
         </nav>
       </header>
 
-      <main id="top">
+      <main id="main-content" tabIndex={-1}>\n        <span id="top" className="top-anchor" aria-hidden="true" />
         <section className="hero section-pad">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> INDEPENDENT TECHNOLOGY COMPANY</div>
@@ -50,7 +59,7 @@ function App() {
             </div>
             <div className="hero-footnote"><span className="status-dot" /> BUILT FOR WHAT’S NEXT <span className="footnote-divider">/</span> ROOTED IN REAL-WORLD NEEDS</div>
           </div>
-          <div className="hero-art" aria-label="Abstract copper geometric brand artwork">
+          <div className="hero-art" aria-hidden="true">
             <div className="art-grid" />
             <div className="art-orbit orbit-one" />
             <div className="art-orbit orbit-two" />
