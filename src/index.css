@@ -34,3 +34,8 @@
 .intro .section-kicker,.services .section-kicker,.projects .section-kicker,.careers .section-kicker,
 .projects-index,.careers-note>span,.service-card-top,.service-card-top span{color:var(--copper-accessible)}
 .intro h2 em,.services h2 em,.projects-heading h2 em,.careers h2 em{color:var(--copper-accessible)}
+
+
+/* Keep primary text links and brand navigation comfortable to activate. */
+.text-link,.scroll-cue,.brand{min-height:44px}
+.brand{min-width:44px}
