@@ -26,3 +26,11 @@
 .main-nav a,.button,.service-card>a,.menu-toggle{min-height:44px}
 .menu-toggle{min-width:44px;align-items:center;justify-content:center}
 @media(max-width:680px){.main-nav>a{min-height:48px}.main-nav .nav-cta{min-height:48px}}
+
+
+/* Contrast corrections found by automated WCAG checks */
+:root{--copper-accessible:#874500}
+.hero-footnote{color:#96918c}
+.intro .section-kicker,.services .section-kicker,.projects .section-kicker,.careers .section-kicker,
+.projects-index,.careers-note>span,.service-card-top,.service-card-top span{color:var(--copper-accessible)}
+.intro h2 em,.services h2 em,.projects-heading h2 em,.careers h2 em{color:var(--copper-accessible)}
