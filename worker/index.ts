@@ -48,13 +48,13 @@ export default {
     }
     if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405, null);
     if (!request.headers.get('Content-Type')?.toLowerCase().includes('application/json')) return json({ error: 'Content-Type must be application/json.' }, 415, allowedOrigin);
-    const contentLength = Number(request.headers.get('Content-Length') || '0');
-    if (contentLength > 12_000) return json({ error: 'The request is too large.' }, 413, allowedOrigin);
     if (!origin || !allowedOrigin || origin !== allowedOrigin) return json({ error: 'Request origin is not allowed.' }, 403, null);
 
     let body: ContactPayload;
     try {
-      body = await request.json() as ContactPayload;
+      const rawBody = await request.text();
+      if (rawBody.length > 12_000) return json({ error: 'The request is too large.' }, 413, allowedOrigin);
+      body = JSON.parse(rawBody) as ContactPayload;
     } catch {
       return json({ error: 'A valid JSON request is required.' }, 400, allowedOrigin);
     }
