@@ -1,6 +1,6 @@
 # Robin Technologies
 
-Corporate website for Robin Technologies, a multidisciplinary technology company.
+Website for Robin Technologies, an independent technology business operating under its owner's own name in Kenya. It is not represented as a registered company.
 
 ## Technology stack
 
@@ -16,7 +16,7 @@ Corporate website for Robin Technologies, a multidisciplinary technology company
 - Sand: `#F0EDE6`
 - White: `#FFFFFF`
 
-The website uses the dark-background logo treatment as the preferred brand presentation.
+The website uses the dark-background logo treatment as the preferred brand presentation. The current supplied mark is a low-resolution image reference; replace it with a clean standalone source before final launch.
 
 ## Browser and accessibility tests
 
