@@ -24,8 +24,8 @@ Run the repeatable browser smoke tests with:
 
 ```bash
 npm install
-npx playwright install chromium firefox webkit
+npx playwright install chromium firefox webkit msedge
 npm run test:e2e
 ```
 
-The Playwright projects cover Chromium, Firefox and WebKit at the configured viewport sizes. WebKit provides useful Safari-engine coverage, but it is not a substitute for testing the site in Apple's Safari browser on supported Apple devices. Microsoft Edge and real-device checks remain part of the manual release QA.
+The Playwright projects cover Chromium, Firefox, WebKit and Microsoft Edge at the configured viewport sizes. Automated checks include keyboard navigation, mobile menu behavior, responsive overflow, accessibility and primary touch target dimensions. WebKit provides useful Safari-engine coverage, but it is not a substitute for testing the site in Apple's Safari browser on supported Apple devices. Real-device checks remain part of the manual release QA.
