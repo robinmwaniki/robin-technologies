@@ -1,0 +1,4 @@
+# Robin Technologies crawler policy
+# The production sitemap will be declared after the canonical domain is confirmed.
+User-agent: *
+Allow: /
