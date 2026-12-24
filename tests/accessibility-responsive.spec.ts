@@ -62,3 +62,34 @@ test('primary navigation and text links meet the 44px touch target baseline', as
     expect(box!.height, `text link at index ${index} should be at least 44px high`).toBeGreaterThanOrEqual(44);
   }
 });
+
+test('every in-page link points to an existing section or anchor', async ({ page }) => {
+  await page.goto('/');
+  const hashLinks = page.locator('a[href^="#"]');
+  const count = await hashLinks.count();
+  expect(count).toBeGreaterThan(0);
+
+  const missingTargets: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const href = await hashLinks.nth(index).getAttribute('href');
+    if (!href || href === '#') continue;
+    const targetId = decodeURIComponent(href.slice(1));
+    if (await page.locator(`#${CSS.escape(targetId)}`).count() === 0) {
+      missingTargets.push(href);
+    }
+  }
+  expect(missingTargets, `Broken in-page links: ${missingTargets.join(', ')}`).toEqual([]);
+});
+
+test('reduced-motion preference disables smooth scrolling and transitions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const motionSettings = await page.evaluate(() => ({
+    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+    transitionDuration: getComputedStyle(document.querySelector('.button')!).transitionDuration,
+    animationDuration: getComputedStyle(document.querySelector('.hero-art')!).animationDuration,
+  }));
+  expect(motionSettings.scrollBehavior).toBe('auto');
+  expect(motionSettings.transitionDuration).toBe('0s');
+  expect(motionSettings.animationDuration).toBe('0s');
+});
