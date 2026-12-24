@@ -16,7 +16,7 @@ const services = [
 const navItems = [['About', '#about'], ['Services', '#services'], ['Projects', '#projects'], ['Careers', '#careers'], ['Approach', '#approach'], ['Contact', '#contact']];
 
 function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M5 5h23c12 0 19 7 19 17 0 8-5 14-13 16L48 52H35L10 25h17c6 0 9-2 9-6s-3-6-9-6H5V5Z" /><path d="M5 22v30h11V34l17 18h14L5 22Z" /></svg></span>;
+  return <span className="brand-mark" aria-hidden="true"><img src="/robin-mark.svg" alt="" /></span>;
 }
 
 function App() {
