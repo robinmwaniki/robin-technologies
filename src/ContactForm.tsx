@@ -35,7 +35,7 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const result = await response.json().catch(() => ({})) as { error?: string };
+      const result = await response.json().catch(() => ({})) as { error?: string; acknowledgement?: string };
       if (!response.ok) {
         if (response.status === 503) {
           setState('unconfigured');
@@ -46,7 +46,7 @@ export default function ContactForm() {
       }
       form.reset();
       setState('success');
-      setMessage('Thank you. Your enquiry has been received and an acknowledgement email has been requested.');
+      setMessage(result.acknowledgement === 'not-sent' ? 'Your enquiry was delivered to Robin Technologies, but the automatic confirmation email could not be sent.' : 'Thank you. Your enquiry has been received and a confirmation email has been sent.');
     } catch (error) {
       setState('error');
       setMessage(error instanceof Error ? error.message : 'We could not send your enquiry. Please try again.');
