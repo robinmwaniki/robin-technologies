@@ -37,6 +37,9 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Validate Cloudflare contact Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/robin-contact-worker
+
       - name: Check compressed production bundle budgets
         run: npm run check:bundle-size
 

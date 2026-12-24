@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ContactForm from './ContactForm';
 import { ArrowDown, ArrowUpRight, Menu, X, Code2, BrainCircuit, ShieldCheck, Cloud, Lightbulb, Smartphone, Workflow, MonitorCog } from 'lucide-react';
 
 const services = [
@@ -112,7 +113,8 @@ function App() {
         <section className="contact section-pad" id="contact">
           <div className="contact-orb" />
           <div className="section-kicker">06 — START SOMETHING</div>
-          <div className="contact-content"><h2>Have a challenge<br />worth <em>solving?</em></h2><p>Tell us what you’re working on. Let’s explore what thoughtful technology can make possible.</p><a className="button button-light" href="mailto:robintechnologies254@gmail.com">Email Robin Technologies <ArrowUpRight size={17} /></a>
+          <div className="contact-content"><h2>Have a challenge<br />worth <em>solving?</em></h2><p>Tell us what you’re working on. Let’s explore what thoughtful technology can make possible.</p>
+            <ContactForm />
             <div className="contact-channels" aria-label="Direct contact channels">
               <a href="tel:+254110628542">Call +254 110 628 542</a>
               <a href="https://wa.me/254110628542" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
