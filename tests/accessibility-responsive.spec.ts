@@ -41,3 +41,24 @@ test('key viewport sizes do not introduce horizontal page overflow', async ({ pa
     await expect.poll(async () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 });
+
+
+test('primary navigation and text links meet the 44px touch target baseline', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const menuToggle = page.getByRole('button', { name: 'Open navigation' });
+  const toggleBox = await menuToggle.boundingBox();
+  expect(toggleBox).not.toBeNull();
+  expect(toggleBox!.width).toBeGreaterThanOrEqual(44);
+  expect(toggleBox!.height).toBeGreaterThanOrEqual(44);
+
+  const textLinks = page.locator('main .text-link, main .scroll-cue');
+  const count = await textLinks.count();
+  expect(count).toBeGreaterThan(0);
+  for (let index = 0; index < count; index += 1) {
+    const box = await textLinks.nth(index).boundingBox();
+    expect(box, `text link at index ${index} should have a layout box`).not.toBeNull();
+    expect(box!.height, `text link at index ${index} should be at least 44px high`).toBeGreaterThanOrEqual(44);
+  }
+});
