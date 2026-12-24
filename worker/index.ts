@@ -111,31 +111,43 @@ export default {
       'Content-Type': 'application/json',
     };
     const safeSubject = subject.replace(/[\r\n]/g, ' ').slice(0, 120);
-    const ownerEmail = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
+    let ownerEmail: Response;
+    try {
+      ownerEmail = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers,
+        signal: AbortSignal.timeout(10_000),
+        body: JSON.stringify({
         from: env.CONTACT_FROM_EMAIL,
         to: [env.CONTACT_TO_EMAIL],
         reply_to: email,
         subject: `Website enquiry: ${safeSubject}`,
         text: `Name: ${name}\nEmail: ${email}\nSubject: ${safeSubject}\n\nMessage:\n${message}`,
-      }),
-    });
+        }),
+      });
+    } catch {
+      return json({ error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
+    }
     if (!ownerEmail.ok) {
       return json({ error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
     }
 
-    const acknowledgement = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
+    let acknowledgement: Response;
+    try {
+      acknowledgement = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers,
+        signal: AbortSignal.timeout(10_000),
+        body: JSON.stringify({
         from: env.CONTACT_FROM_EMAIL,
         to: [email],
         subject: 'We received your message | Robin Technologies',
         text: `Hello ${name},\n\nThank you for contacting Robin Technologies. We have received your enquiry about: ${safeSubject}.\n\nI will review your message and get back to you if a response is needed.\n\nRobin Technologies\nNairobi, Kenya · Remote worldwide`,
-      }),
-    });
+        }),
+      });
+    } catch {
+      return json({ ok: true, acknowledgement: 'not-sent' }, 200, allowedOrigin);
+    }
     if (!acknowledgement.ok) {
       return json({ ok: true, acknowledgement: 'not-sent' }, 200, allowedOrigin);
     }
