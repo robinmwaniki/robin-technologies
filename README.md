@@ -29,3 +29,12 @@ npm run test:e2e
 ```
 
 The Playwright projects cover Chromium, Firefox, WebKit and Microsoft Edge at the configured viewport sizes. Automated checks include keyboard navigation, mobile menu behavior, responsive overflow, accessibility and primary touch target dimensions. WebKit provides useful Safari-engine coverage, but it is not a substitute for testing the site in Apple's Safari browser on supported Apple devices. Real-device checks remain part of the manual release QA.
+
+## Compressed bundle budgets
+
+The CI build checks the total gzip-compressed production assets against these initial budgets:
+
+- JavaScript: 100 KiB
+- CSS: 20 KiB
+
+After `npm run build`, run `npm run check:bundle-size` to perform the same check locally.
