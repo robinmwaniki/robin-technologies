@@ -34,7 +34,7 @@ function App() {
   return (
     <div className="site-shell">\n      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Robin Technologies home" onClick={closeMenu}>
+        <a className="brand" href="#top" onClick={closeMenu}>
           <BrandMark />
           <span className="brand-wordmark"><strong>ROBIN</strong><span>TECHNOLOGIES</span></span>
         </a>
