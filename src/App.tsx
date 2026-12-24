@@ -122,9 +122,54 @@ function App() {
             <p className="contact-availability">Nairobi, Kenya · Remote worldwide · Available 24 hours</p></div>
           <div className="contact-bottom"><span>OPEN TO IDEAS, PARTNERSHIPS & OPPORTUNITIES</span><span>KENYA · WORKING EVERYWHERE</span></div>
         </section>
+        <section className="legal-section section-pad" id="privacy">
+          <div className="section-kicker">PRIVACY NOTICE</div>
+          <div className="legal-content">
+            <h2>How enquiries are handled.</h2>
+            <p className="legal-updated">Last updated: 24 December 2026</p>
+            <h3>Who operates this website</h3>
+            <p>Robin Technologies is the business name used by its owner for an independently operated technology business in Kenya. Robin Technologies is not a separately registered company and operates under its owner's own name. For privacy questions, contact <a href="mailto:robintechnologies254@gmail.com">robintechnologies254@gmail.com</a>.</p>
+            <h3>Information you provide</h3>
+            <p>If you use the contact form, the information requested is your name, email address, enquiry subject and message. The form also contains a hidden anti-spam field. Please do not include passwords, payment-card details, identity-document numbers or other sensitive information in an enquiry.</p>
+            <h3>Why the information is used</h3>
+            <p>Enquiry information is used to read and respond to your message, discuss a requested service or opportunity, and maintain the correspondence needed to follow up. It is not collected for advertising or sold to data brokers.</p>
+            <h3>Email service provider</h3>
+            <p>When the contact service is configured, the website sends enquiry details to the business email address through the Resend email service. Resend also handles an optional acknowledgement email to the sender. The email provider processes information to deliver those messages under its own service terms and privacy documentation. Provider infrastructure may process data outside Kenya.</p>
+            <h3>Retention and security</h3>
+            <p>Contact enquiries are retained for up to 12 months from receipt, then deleted from the business-controlled mailbox and systems where reasonably practicable. A message may be kept longer where it relates to an ongoing business relationship, a dispute, or a legal or record-keeping obligation. Resend and other email infrastructure providers may retain limited message or delivery data under their own operational and deletion policies. Reasonable technical safeguards are used, but no internet transmission or storage method can be guaranteed completely secure.</p>
+            <h3>Cookies and analytics</h3>
+            <p>This website does not currently intentionally set advertising or analytics cookies and does not include an analytics tracker. Hosting or infrastructure providers may process standard technical request information to operate and protect the service.</p>
+            <h3>Your choices and requests</h3>
+            <p>You may contact <a href="mailto:robintechnologies254@gmail.com">robintechnologies254@gmail.com</a> to ask about personal information you submitted, or to request correction or deletion. Requests will be handled subject to applicable Kenyan data-protection law and any lawful record-keeping requirements.</p>
+            <h3>Changes</h3>
+            <p>This notice may be updated if the website begins using additional services, analytics, cookies or other data-processing activities. The version and date shown here should be checked before submitting an enquiry.</p>
+          </div>
+        </section>
+        <section className="legal-section legal-terms section-pad" id="terms">
+          <div className="section-kicker">WEBSITE TERMS</div>
+          <div className="legal-content">
+            <h2>Using this website.</h2>
+            <p className="legal-updated">Last updated: 24 December 2026</p>
+            <h3>About the information</h3>
+            <p>This website provides general information about Robin Technologies and its areas of interest. Descriptions of services are informational and do not create a commitment to provide a particular service, delivery date, price or outcome.</p>
+            <h3>Enquiries and engagements</h3>
+            <p>Submitting the contact form does not create a client, employment, partnership or other contractual relationship. Any engagement must be agreed separately in writing, including its scope, fees, responsibilities, timelines and applicable terms.</p>
+            <h3>Acceptable use</h3>
+            <p>You must not misuse the website, attempt unauthorised access, interfere with its operation, submit malicious content or use the contact form to send unlawful, abusive or misleading material.</p>
+            <h3>Intellectual property</h3>
+            <p>Unless otherwise stated, website text, design and brand materials are presented by Robin Technologies. You may view and share links to the website for personal or informational purposes, but may not reproduce substantial content or brand materials for commercial use without prior permission.</p>
+            <h3>External services and availability</h3>
+            <p>The website may link to third-party services. Those services are governed by their own terms and privacy notices. The website is provided on an availability basis; uninterrupted access, error-free operation or suitability for a particular purpose is not guaranteed.</p>
+            <h3>Liability and applicable law</h3>
+            <p>Nothing in these terms excludes liability that cannot lawfully be excluded. These terms are intended to be interpreted consistently with applicable laws of Kenya. If a provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law.</p>
+            <h3>Contact</h3>
+            <p>Questions about these terms can be sent to <a href="mailto:robintechnologies254@gmail.com">robintechnologies254@gmail.com</a>.</p>
+            <p className="legal-disclaimer">These are plain-language website notices, not a substitute for review by a Kenyan privacy or legal professional. Confirm the actual retention practice and provider configuration before enabling the live contact service.</p>
+          </div>
+        </section>
       </main>
 
-      <footer className="site-footer"><a className="brand footer-brand" href="#top"><BrandMark /><span className="brand-wordmark"><strong>ROBIN</strong><span>TECHNOLOGIES</span></span></a><span>Technology. Thoughtfully engineered.</span><span>© {new Date().getFullYear()} Robin Technologies</span></footer>
+      <footer className="site-footer"><a className="brand footer-brand" href="#top"><BrandMark /><span className="brand-wordmark"><strong>ROBIN</strong><span>TECHNOLOGIES</span></span></a><span>Technology. Thoughtfully engineered.</span><nav className="footer-legal" aria-label="Legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav><span>© {new Date().getFullYear()} Robin Technologies</span></footer>
     </div>
   );
 }

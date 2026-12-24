@@ -58,4 +58,9 @@ The contact form UI is included, and its API is deployed separately as a Cloudfl
 
 Until the sender domain and Worker secrets are configured, the API intentionally returns a clear not-configured response and does not claim that an enquiry was emailed. The form reports this state to visitors. The Worker validates all fields, checks the request origin, and uses a honeypot field as a basic spam trap. Add Cloudflare rate limiting and/or Turnstile before broad public launch; the honeypot alone is not a complete anti-abuse system.
 
-The Worker sends the enquiry to the company inbox and then requests a visitor acknowledgement. Provider acceptance is not a guarantee of inbox placement.
+The Worker sends the enquiry to the business inbox and then requests a visitor acknowledgement. Provider acceptance is not a guarantee of inbox placement.
+
+
+## Privacy and website terms
+
+The site includes plain-language privacy and website-terms sections linked from the footer. The privacy notice identifies Robin Technologies as the operating business name and clearly states that it is not a separately registered company and operates under its owner's own name. It describes the contact-form fields, processing purposes, Resend as the email delivery provider, possible processing outside Kenya, and the owner's 12-month enquiry-retention policy, subject to ongoing business needs and legal record-keeping obligations. Before enabling the live contact service, verify actual mailbox/provider retention and deletion practices against this notice. If analytics, non-essential cookies, or additional processors are introduced, update the notice and implement any required consent controls. The notices are plain-language information, not a substitute for Kenyan legal advice.
