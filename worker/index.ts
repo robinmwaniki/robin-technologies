@@ -46,7 +46,7 @@ export default {
         },
       });
     }
-    if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405, null);
+    if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405, null);\n    if (!request.headers.get('Content-Type')?.toLowerCase().includes('application/json')) return json({ error: 'Content-Type must be application/json.' }, 415, allowedOrigin);\n    const contentLength = Number(request.headers.get('Content-Length') || '0');\n    if (contentLength > 12_000) return json({ error: 'The request is too large.' }, 413, allowedOrigin);
     if (!origin || !allowedOrigin || origin !== allowedOrigin) return json({ error: 'Request origin is not allowed.' }, 403, null);
 
     let body: ContactPayload;
