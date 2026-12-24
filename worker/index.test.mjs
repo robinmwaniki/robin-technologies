@@ -56,6 +56,23 @@ describe('contact Worker request validation', () => {
     assert.equal(response.status, 413);
   });
 
+  it('bounds streamed request bodies even when Content-Length is absent', async () => {
+    const oversizedChunk = new TextEncoder().encode('x'.repeat(12_001));
+    const streamedRequest = new Request('https://worker.example/api/contact', {
+      method: 'POST',
+      headers: { Origin: origin, 'Content-Type': 'application/json' },
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(oversizedChunk);
+          controller.close();
+        },
+      }),
+      duplex: 'half',
+    });
+    const response = await worker.fetch(streamedRequest, env);
+    assert.equal(response.status, 413);
+  });
+
   it('rejects invalid field lengths without contacting the email provider', async () => {
     let providerCalls = 0;
     globalThis.fetch = async () => {
