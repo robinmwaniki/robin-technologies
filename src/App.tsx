@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Code2, BrainCircuit, ShieldCheck, Cloud, Lightbulb, Smartphone, Workflow, MonitorCog } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Menu, X, Code2, BrainCircuit, ShieldCheck, Cloud, Lightbulb, Smartphone, Workflow, MonitorCog } from 'lucide-react';
 
 const services = [
   { number: '01', title: 'Software engineering', description: 'Reliable web platforms, enterprise software and tailored applications engineered around real business needs.', icon: Code2 },
