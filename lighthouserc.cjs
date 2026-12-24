@@ -3,7 +3,7 @@ module.exports = {
     collect: {
       url: ['http://127.0.0.1:4173/'],
       startServerCommand: 'npm run preview -- --host 127.0.0.1 --port 4173',
-      startServerReadyPattern: 'Local:',
+      startServerReadyPattern: '4173',
       numberOfRuns: 3,
       settings: {
         formFactor: 'mobile',
