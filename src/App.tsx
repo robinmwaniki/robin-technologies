@@ -16,7 +16,7 @@ const services = [
 const navItems = [['About', '#about'], ['Services', '#services'], ['Projects', '#projects'], ['Careers', '#careers'], ['Approach', '#approach'], ['Contact', '#contact']];
 
 function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M5 5h23c12 0 19 7 19 17 0 8-5 14-13 16L48 52H35L10 25h17c6 0 9-2 9-6s-3-6-9-6H5V5Z" /><path d="M5 22v30h11V34l17 18h14L5 22Z" /></svg></span>;
+  return <span className="brand-mark" aria-hidden="true"><img src="/robin-mark.svg" alt="" /></span>;
 }
 
 function App() {
@@ -51,7 +51,7 @@ function App() {
       <main id="main-content" tabIndex={-1}>\n        <span id="top" className="top-anchor" aria-hidden="true" />
         <section className="hero section-pad">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> INDEPENDENT TECHNOLOGY COMPANY</div>
+            <div className="eyebrow"><span className="eyebrow-line" /> INDEPENDENT TECHNOLOGY BUSINESS</div>
             <h1>Ideas into <span>impact.</span><br />Technology with purpose.</h1>
             <p className="hero-lede">We bring engineering, creativity and emerging technology together to solve meaningful problems and move businesses forward.</p>
             <div className="hero-actions">
@@ -75,7 +75,7 @@ function App() {
           <div className="section-kicker">01 — WHO WE ARE</div>
           <div className="intro-content">
             <h2>Technology should make<br /><em>progress possible.</em></h2>
-            <div className="intro-text"><p>Robin Technologies is a multidisciplinary technology company focused on designing, building and improving digital solutions.</p><p>We work across software, infrastructure and innovation—bringing the right thinking and tools to each challenge, from the first conversation to the finished solution.</p><a className="text-link dark-link" href="#approach">Our approach <ArrowUpRight size={16} /></a></div>
+            <div className="intro-text"><p>Robin Technologies is an independent technology business operating under its owner's own name in Kenya. It focuses on designing, building and improving digital solutions.</p><p>The business works across software, infrastructure and innovation—bringing the right thinking and tools to each challenge, from the first conversation to the finished solution.</p><a className="text-link dark-link" href="#approach">Our approach <ArrowUpRight size={16} /></a></div>
           </div>
         </section>
 
