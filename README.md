@@ -39,7 +39,6 @@ The CI build checks the total gzip-compressed production assets against these in
 
 After `npm run build`, run `npm run check:bundle-size` to perform the same check locally.
 
-
 ## Contact form (Cloudflare Worker + Resend)
 
 The contact form UI is included, and its API is deployed separately as a Cloudflare Worker. No email credentials are stored in the browser or repository.
@@ -56,10 +55,13 @@ The contact form UI is included, and its API is deployed separately as a Cloudfl
 4. Deploy with `npx wrangler deploy`.
 5. Set `VITE_CONTACT_API_URL` in the website build environment to the deployed Worker URL plus `/api/contact`, then rebuild and deploy the website.
 
-Until the sender domain and Worker secrets are configured, the API intentionally returns a clear not-configured response and does not claim that an enquiry was emailed. The form reports this state to visitors. The Worker validates all fields, checks the request origin, and uses a honeypot field as a basic spam trap. Add Cloudflare rate limiting and/or Turnstile before broad public launch; the honeypot alone is not a complete anti-abuse system.
+The Worker configuration includes a Cloudflare rate-limit binding set to five requests per 60 seconds per source IP. It is checked before the request body is read or email is sent. Requests are rejected with HTTP 429 after the threshold, and the Worker fails closed with HTTP 503 if the binding is unavailable. The namespace identifier in `wrangler.toml` must be unique within the Cloudflare account; verify it does not collide with another Worker rate-limit namespace before the first deployment.
+
+Cloudflare documents these limits as approximate and local to each Cloudflare location, not a strict global cap. IP-based limits can also affect people sharing a public or mobile-network IP address. This is an abuse-reduction layer, not a substitute for CAPTCHA/Turnstile or a strict global rate limiter. Keep the contact Worker unpublished until the account binding and launch controls are verified.
+
+Until the sender domain and Worker secrets are configured, the API intentionally returns a clear not-configured response and does not claim that an enquiry was emailed. The form reports this state to visitors. The Worker validates all fields, checks the request origin, enforces a streamed 12 KB request-body limit, and uses a honeypot field as an additional basic spam trap.
 
 The Worker sends the enquiry to the business inbox and then requests a visitor acknowledgement. Provider acceptance is not a guarantee of inbox placement.
-
 
 ## Privacy and website terms
 
