@@ -74,7 +74,11 @@ test('every in-page link points to an existing section or anchor', async ({ page
     const href = await hashLinks.nth(index).getAttribute('href');
     if (!href || href === '#') continue;
     const targetId = decodeURIComponent(href.slice(1));
-    if (await page.locator(`#${CSS.escape(targetId)}`).count() === 0) {
+    const targetExists = await page.locator('[id]').evaluateAll(
+      (elements, id) => elements.some((element) => element.id === id),
+      targetId,
+    );
+    if (!targetExists) {
       missingTargets.push(href);
     }
   }
