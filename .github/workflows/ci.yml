@@ -37,8 +37,8 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium, Firefox and WebKit for browser tests
+        run: npx playwright install --with-deps chromium firefox webkit
 
-      - name: Run accessibility and responsive smoke tests
+      - name: Run accessibility and responsive smoke tests in all browser projects
         run: npm run test:e2e
