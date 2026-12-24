@@ -12,7 +12,7 @@ const services = [
   { number: '08', title: 'Business automation', description: 'Connected workflows and intelligent automation that reduce repetitive work and friction.', icon: Workflow },
 ];
 
-const navItems = [['About', '#about'], ['Services', '#services'], ['Approach', '#approach'], ['Contact', '#contact']];
+const navItems = [['About', '#about'], ['Services', '#services'], ['Projects', '#projects'], ['Careers', '#careers'], ['Approach', '#approach'], ['Contact', '#contact']];
 
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M5 5h23c12 0 19 7 19 17 0 8-5 14-13 16L48 52H35L10 25h17c6 0 9-2 9-6s-3-6-9-6H5V5Z" /><path d="M5 22v30h11V34l17 18h14L5 22Z" /></svg></span>;
@@ -74,14 +74,35 @@ function App() {
           <div className="service-grid">{services.map(({ number, title, description, icon: Icon }) => <article className="service-card" key={number}><div className="service-card-top"><span>{number}</span><Icon size={23} strokeWidth={1.5} /></div><h3>{title}</h3><p>{description}</p><a href="#contact" aria-label={'Enquire about ' + title}><ArrowUpRight size={18} /></a></article>)}</div>
         </section>
 
+        <section className="projects section-pad" id="projects">
+          <div className="section-kicker">03 — SELECTED WORK</div>
+          <div className="projects-heading">
+            <h2>Work that moves<br /><em>ideas forward.</em></h2>
+            <p>We are building a portfolio of thoughtful digital solutions. This space will feature selected projects, the challenges behind them and the outcomes they create.</p>
+          </div>
+          <div className="projects-empty">
+            <span className="projects-index">PORTFOLIO / IN PROGRESS</span>
+            <div><h3>Our work is taking shape.</h3><p>Project stories will appear here as they are approved for publication. We believe in sharing real work and verified outcomes—not made-up case studies.</p></div>
+            <a className="text-link dark-link" href="#contact">Discuss a project <ArrowUpRight size={16} /></a>
+          </div>
+        </section>
+
+        <section className="careers section-pad" id="careers">
+          <div className="section-kicker">04 — CAREERS & OPPORTUNITIES</div>
+          <div className="careers-layout">
+            <div><h2>Build what<br /><em>comes next.</em></h2><p>We are interested in connecting with curious, thoughtful people who care about solving meaningful problems through technology.</p></div>
+            <div className="careers-note"><span>OPEN INVITATION</span><h3>No advertised vacancies at the moment.</h3><p>Although there are no active roles listed right now, you can introduce yourself and tell us where your skills and interests meet the work we do. We will only follow up when there is a relevant opportunity.</p><a className="button button-copper" href="#contact">Introduce yourself <ArrowUpRight size={17} /></a></div>
+          </div>
+        </section>
+
         <section className="approach section-pad" id="approach">
-          <div className="section-kicker">03 — HOW WE THINK</div>
+          <div className="section-kicker">05 — HOW WE THINK</div>
           <div className="approach-layout"><h2>Good technology<br />starts with <em>good questions.</em></h2><div className="approach-detail"><p className="approach-lede">We begin by understanding the challenge—not by assuming the solution.</p><div className="principles"><div><span>01</span><strong>Understand first</strong><p>Listen closely, define the problem and align on what success means.</p></div><div><span>02</span><strong>Engineer with intent</strong><p>Choose the right tools and build for usability, security and maintainability.</p></div><div><span>03</span><strong>Keep improving</strong><p>Measure what matters, learn from use and make the solution better over time.</p></div></div></div></div>
         </section>
 
         <section className="contact section-pad" id="contact">
           <div className="contact-orb" />
-          <div className="section-kicker">04 — START SOMETHING</div>
+          <div className="section-kicker">06 — START SOMETHING</div>
           <div className="contact-content"><h2>Have a challenge<br />worth <em>solving?</em></h2><p>Tell us what you’re working on. Let’s explore what thoughtful technology can make possible.</p><a className="button button-light" href="mailto:hello@robintechnologies.co.ke">Get in touch <ArrowUpRight size={17} /></a></div>
           <div className="contact-bottom"><span>OPEN TO IDEAS, PARTNERSHIPS & OPPORTUNITIES</span><span>KENYA · WORKING EVERYWHERE</span></div>
         </section>
