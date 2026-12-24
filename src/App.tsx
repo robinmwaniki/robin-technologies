@@ -128,7 +128,7 @@ function App() {
             <h2>How enquiries are handled.</h2>
             <p className="legal-updated">Last updated: 24 December 2026</p>
             <h3>Who operates this website</h3>
-            <p>Robin Technologies is an independent technology business operated by its owner in Kenya. It is not presented as a separately registered company. For privacy questions, contact <a href="mailto:robintechnologies254@gmail.com">robintechnologies254@gmail.com</a>.</p>
+            <p>Robin Technologies is the business name used by its owner for an independently operated technology business in Kenya. Robin Technologies is not a separately registered company and operates under its owner's own name. For privacy questions, contact <a href="mailto:robintechnologies254@gmail.com">robintechnologies254@gmail.com</a>.</p>
             <h3>Information you provide</h3>
             <p>If you use the contact form, the information requested is your name, email address, enquiry subject and message. The form also contains a hidden anti-spam field. Please do not include passwords, payment-card details, identity-document numbers or other sensitive information in an enquiry.</p>
             <h3>Why the information is used</h3>
@@ -136,7 +136,7 @@ function App() {
             <h3>Email service provider</h3>
             <p>When the contact service is configured, the website sends enquiry details to the business email address through the Resend email service. Resend also handles an optional acknowledgement email to the sender. The email provider processes information to deliver those messages under its own service terms and privacy documentation. Provider infrastructure may process data outside Kenya.</p>
             <h3>Retention and security</h3>
-            <p>The website does not currently publish a fixed retention period. Enquiry messages may remain in the recipient's email account and the email provider's operational systems according to their respective retention and deletion practices. The business should retain correspondence only as long as reasonably needed to handle the enquiry, maintain relevant business records or meet legal obligations, and then delete it where appropriate. Reasonable technical safeguards are used, but no internet transmission or storage method can be guaranteed completely secure.</p>
+            <p>Contact enquiries are retained for up to 12 months from receipt, then deleted from the business-controlled mailbox and systems where reasonably practicable. A message may be kept longer where it relates to an ongoing business relationship, a dispute, or a legal or record-keeping obligation. Resend and other email infrastructure providers may retain limited message or delivery data under their own operational and deletion policies. Reasonable technical safeguards are used, but no internet transmission or storage method can be guaranteed completely secure.</p>
             <h3>Cookies and analytics</h3>
             <p>This website does not currently intentionally set advertising or analytics cookies and does not include an analytics tracker. Hosting or infrastructure providers may process standard technical request information to operate and protect the service.</p>
             <h3>Your choices and requests</h3>
