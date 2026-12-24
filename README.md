@@ -38,3 +38,24 @@ The CI build checks the total gzip-compressed production assets against these in
 - CSS: 20 KiB
 
 After `npm run build`, run `npm run check:bundle-size` to perform the same check locally.
+
+
+## Contact form (Cloudflare Worker + Resend)
+
+The contact form UI is included, and its API is deployed separately as a Cloudflare Worker. No email credentials are stored in the browser or repository.
+
+### Configure the Worker
+
+1. Create a Resend account and verify a domain you control. Resend production sending requires a verified sender domain; do not use a personal Gmail address as the sender.
+2. Install Wrangler with `npm install --save-dev wrangler` (or use an existing Wrangler installation).
+3. Set the Worker secrets:
+   - `RESEND_API_KEY`: Resend API key.
+   - `CONTACT_TO_EMAIL`: `robintechnologies254@gmail.com`.
+   - `CONTACT_FROM_EMAIL`: a sender address on the verified domain, for example `website@your-verified-domain.example`.
+   - `ALLOWED_ORIGIN`: the exact HTTPS origin serving the website.
+4. Deploy with `npx wrangler deploy`.
+5. Set `VITE_CONTACT_API_URL` in the website build environment to the deployed Worker URL plus `/api/contact`, then rebuild and deploy the website.
+
+Until the sender domain and Worker secrets are configured, the API intentionally returns a clear not-configured response and does not claim that an enquiry was emailed. The form reports this state to visitors. The Worker validates all fields, checks the request origin, and uses a honeypot field as a basic spam trap. Add Cloudflare rate limiting and/or Turnstile before broad public launch; the honeypot alone is not a complete anti-abuse system.
+
+The Worker sends the enquiry to the company inbox and then requests a visitor acknowledgement. Provider acceptance is not a guarantee of inbox placement.
