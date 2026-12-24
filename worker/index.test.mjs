@@ -31,7 +31,7 @@ function request(payload = validPayload, options = {}) {
   return new Request('https://worker.example/api/contact', {
     method: options.method ?? 'POST',
     headers,
-    body: options.rawBody ?? JSON.stringify(payload),
+    ...(options.method === 'GET' ? {} : { body: options.rawBody ?? JSON.stringify(payload) }),
   });
 }
 
