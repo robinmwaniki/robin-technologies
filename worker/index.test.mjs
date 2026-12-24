@@ -119,6 +119,28 @@ describe('contact Worker email delivery', () => {
     assert.equal(providerCalls, 1);
   });
 
+  it('fails safely when the owner notification request throws or times out', async () => {
+    globalThis.fetch = async () => {
+      throw new Error('provider request timed out');
+    };
+    const response = await worker.fetch(request(), env);
+    assert.equal(response.status, 502);
+    assert.match((await response.json()).error, /email provider/i);
+  });
+
+  it('keeps the enquiry accepted when the visitor acknowledgement request throws', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      if (providerCalls === 1) return new Response('{}', { status: 200 });
+      throw new Error('provider request timed out');
+    };
+    const response = await worker.fetch(request(), env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, acknowledgement: 'not-sent' });
+    assert.equal(providerCalls, 2);
+  });
+
   it('reports an accepted enquiry when the visitor acknowledgement fails', async () => {
     let providerCalls = 0;
     globalThis.fetch = async () => {
