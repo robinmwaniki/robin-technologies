@@ -1,4 +1,5 @@
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 type FormState = 'idle' | 'sending' | 'success' | 'error' | 'unconfigured';
