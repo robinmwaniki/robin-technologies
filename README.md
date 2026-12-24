@@ -58,4 +58,9 @@ The contact form UI is included, and its API is deployed separately as a Cloudfl
 
 Until the sender domain and Worker secrets are configured, the API intentionally returns a clear not-configured response and does not claim that an enquiry was emailed. The form reports this state to visitors. The Worker validates all fields, checks the request origin, and uses a honeypot field as a basic spam trap. Add Cloudflare rate limiting and/or Turnstile before broad public launch; the honeypot alone is not a complete anti-abuse system.
 
-The Worker sends the enquiry to the company inbox and then requests a visitor acknowledgement. Provider acceptance is not a guarantee of inbox placement.
+The Worker sends the enquiry to the business inbox and then requests a visitor acknowledgement. Provider acceptance is not a guarantee of inbox placement.
+
+
+## Privacy and website terms
+
+The site includes plain-language privacy and website-terms sections linked from the footer. The privacy notice describes the contact-form fields, the purpose of processing, Resend as the email delivery provider, possible processing outside Kenya, and the absence of a fixed published retention period. Before enabling the live contact service, the owner must verify actual mailbox/provider retention and deletion practices and review the notice against the deployed configuration. If analytics, non-essential cookies, or additional processors are introduced, update the notice and implement any required consent controls. The notices are informational drafts and are not a substitute for Kenyan legal advice.
