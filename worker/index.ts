@@ -105,7 +105,7 @@ export default {
         from: env.CONTACT_FROM_EMAIL,
         to: [email],
         subject: 'We received your message | Robin Technologies',
-        text: `Hello ${name},\n\nThank you for contacting Robin Technologies. We have received your enquiry about: ${safeSubject}.\n\nOur team will review your message and get back to you if a response is needed.\n\nRobin Technologies\nNairobi, Kenya · Remote worldwide`,
+        text: `Hello ${name},\n\nThank you for contacting Robin Technologies. We have received your enquiry about: ${safeSubject}.\n\nI will review your message and get back to you if a response is needed.\n\nRobin Technologies\nNairobi, Kenya · Remote worldwide`,
       }),
     });
     if (!acknowledgement.ok) {
