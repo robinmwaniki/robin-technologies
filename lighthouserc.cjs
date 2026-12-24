@@ -17,7 +17,11 @@ module.exports = {
       },
     },
     assert: {
-      preset: 'lighthouse:recommended',
+      // Keep the first baseline informational: individual audits can be
+      // inapplicable to this single-page static build or depend on launch
+      // details that have not yet been approved (for example robots.txt).
+      // Do not inherit Lighthouse CI's recommended preset, which adds
+      // blocking assertions for individual audits beyond these categories.
       assertions: {
         'categories:performance': ['warn', { minScore: 0.75 }],
         'categories:accessibility': ['warn', { minScore: 0.90 }],
