@@ -95,3 +95,13 @@ test('reduced-motion preference disables smooth scrolling and transitions', asyn
   expect(motionSettings.transitionDuration).toBe('0s');
   expect(motionSettings.animationDuration).toBe('0s');
 });
+
+
+test('contact section exposes direct email, phone and WhatsApp channels', async ({ page }) => {
+  await page.goto('/');
+  const contact = page.locator('#contact');
+  await expect(contact.getByRole('link', { name: 'Email Robin Technologies' })).toHaveAttribute('href', 'mailto:robintechnologies254@gmail.com');
+  await expect(contact.getByRole('link', { name: 'Call +254 110 628 542' })).toHaveAttribute('href', 'tel:+254110628542');
+  await expect(contact.getByRole('link', { name: 'Chat on WhatsApp' })).toHaveAttribute('href', 'https://wa.me/254110628542');
+  await expect(contact.getByRole('form', { name: 'Send an enquiry to Robin Technologies' })).toBeVisible();
+});
