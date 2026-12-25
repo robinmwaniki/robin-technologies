@@ -72,7 +72,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} aria-busy={state === 'sending'}>
+    <form className="contact-form" onSubmit={handleSubmit} aria-label="Send an enquiry to Robin Technologies" aria-busy={state === 'sending'}>
       <div className="form-row">
         <label>Name<input name="name" type="text" autoComplete="name" minLength={2} maxLength={100} required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
