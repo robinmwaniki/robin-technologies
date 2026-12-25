@@ -41,7 +41,7 @@ After `npm run build`, run `npm run check:bundle-size` to perform the same check
 
 ## Contact form (Cloudflare Worker + Resend)
 
-The contact form UI is included, and its API is deployed separately as a Cloudflare Worker. No email credentials are stored in the browser or repository.
+The contact form UI is included, and its API is intended to run separately as a Cloudflare Worker. The Worker has not been deployed or configured for production yet. No email credentials are stored in the browser or repository.
 
 ### Configure the Worker
 
