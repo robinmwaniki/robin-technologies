@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('page has no automatically detectable WCAG 2.2 A/AA violations', async ({ page }) => {
@@ -94,4 +94,83 @@ test('reduced-motion preference disables smooth scrolling and transitions', asyn
   expect(motionSettings.scrollBehavior).toBe('auto');
   expect(motionSettings.transitionDuration).toBe('0s');
   expect(motionSettings.animationDuration).toBe('0s');
+});
+
+
+test('contact section exposes direct email, phone and WhatsApp channels', async ({ page }) => {
+  await page.goto('/');
+  const contact = page.locator('#contact');
+  await expect(contact.getByRole('link', { name: 'Email Robin Technologies' })).toHaveAttribute('href', 'mailto:robintechnologies254@gmail.com');
+  await expect(contact.getByRole('link', { name: 'Call +254 110 628 542' })).toHaveAttribute('href', 'tel:+254110628542');
+  await expect(contact.getByRole('link', { name: 'Chat on WhatsApp' })).toHaveAttribute('href', 'https://wa.me/254110628542');
+  await expect(contact.getByRole('form', { name: 'Send an enquiry to Robin Technologies' })).toBeVisible();
+});
+
+
+async function completeContactForm(page: Page) {
+  await page.getByLabel('Name').fill('Test Visitor');
+  await page.getByLabel('Email address').fill('visitor@example.com');
+  await page.getByLabel('What would you like to discuss?').selectOption({ label: 'Software engineering' });
+  await page.getByLabel('Message').fill('I would like to discuss a software project.');
+}
+
+test('contact form distinguishes a temporary service outage from missing email configuration', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({
+    status: 503,
+    contentType: 'application/json',
+    body: JSON.stringify({ code: 'service_unavailable', error: 'The enquiry service is temporarily unavailable. Please try again later.' }),
+  }));
+  await page.goto('/');
+  await completeContactForm(page);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('status')).toHaveText('The enquiry service is temporarily unavailable. Please try again later.');
+  await expect(page.getByRole('status')).not.toContainText('email service is not configured');
+});
+
+test('contact form identifies missing Resend configuration accurately', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({
+    status: 503,
+    contentType: 'application/json',
+    body: JSON.stringify({ code: 'email_not_configured', error: 'Email delivery is not configured yet.' }),
+  }));
+  await page.goto('/');
+  await completeContactForm(page);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('status')).toContainText('The email service is not configured yet.');
+  await expect(page.getByRole('status')).toContainText('robintechnologies254@gmail.com');
+});
+
+test('contact form shows rate-limit feedback without clearing the visitor message', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({
+    status: 429,
+    contentType: 'application/json',
+    body: JSON.stringify({ code: 'rate_limited', error: 'Too many enquiries from this network. Please wait a minute and try again.' }),
+  }));
+  await page.goto('/');
+  await completeContactForm(page);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('status')).toHaveText('Too many enquiries from this network. Please wait a minute and try again.');
+  await expect(page.getByLabel('Message')).toHaveValue('I would like to discuss a software project.');
+});
+
+test('contact form reports accepted enquiry when visitor acknowledgement is unavailable', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ ok: true, acknowledgement: 'not-sent' }),
+  }));
+  await page.goto('/');
+  await completeContactForm(page);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('status')).toHaveText('Your enquiry was delivered to Robin Technologies, but the automatic confirmation email could not be sent.');
+  await expect(page.getByLabel('Message')).toHaveValue('');
+});
+
+test('pre-launch site explicitly prevents search indexing', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  const robotsResponse = await page.request.get('/robots.txt');
+  expect(robotsResponse.ok()).toBe(true);
+  expect(await robotsResponse.text()).toContain('Allow: /');
+  expect(await robotsResponse.text()).not.toContain('Disallow: /');
 });
