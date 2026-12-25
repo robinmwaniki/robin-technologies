@@ -116,6 +116,7 @@ function App() {
           <div className="contact-content"><h2>Have a challenge<br />worth <em>solving?</em></h2><p>Tell us what you’re working on. Let’s explore what thoughtful technology can make possible.</p>
             <ContactForm />
             <div className="contact-channels" aria-label="Direct contact channels">
+              <a href="mailto:robintechnologies254@gmail.com">Email Robin Technologies</a>
               <a href="tel:+254110628542">Call +254 110 628 542</a>
               <a href="https://wa.me/254110628542" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
             </div>
