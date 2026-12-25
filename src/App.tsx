@@ -33,7 +33,8 @@ function App() {
   }, [menuOpen]);
 
   return (
-    <div className="site-shell">\n      <a className="skip-link" href="#main-content">Skip to content</a>
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="#top" onClick={closeMenu}>
           <BrandMark />
@@ -48,7 +49,8 @@ function App() {
         </nav>
       </header>
 
-      <main id="main-content" tabIndex={-1}>\n        <span id="top" className="top-anchor" aria-hidden="true" />
+      <main id="main-content" tabIndex={-1}>
+        <span id="top" className="top-anchor" aria-hidden="true" />
         <section className="hero section-pad">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> INDEPENDENT TECHNOLOGY BUSINESS</div>
