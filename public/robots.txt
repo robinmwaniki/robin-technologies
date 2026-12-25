@@ -1,5 +1,5 @@
 # Robin Technologies pre-launch crawler policy
-# Crawlers must be able to read the page-level noindex directive.
+# The page-level noindex directive lives in index.html; crawlers must be allowed to read it.
 # This file is not access control; protect private previews at the hosting layer.
 User-agent: *
 Allow: /
