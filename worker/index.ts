@@ -1,8 +1,13 @@
+interface RateLimitBinding {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 interface Env {
   RESEND_API_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
   ALLOWED_ORIGIN?: string;
+  CONTACT_RATE_LIMITER?: RateLimitBinding;
 }
 
 interface ContactPayload {
@@ -78,6 +83,18 @@ export default {
     if (!request.headers.get('Content-Type')?.toLowerCase().includes('application/json')) return json({ error: 'Content-Type must be application/json.' }, 415, allowedOrigin);
     if (!origin || !allowedOrigin || origin !== allowedOrigin) return json({ error: 'Request origin is not allowed.' }, 403, null);
 
+    // Fail closed if Cloudflare's rate-limit binding or trusted client IP is unavailable.
+    const clientIp = request.headers.get('CF-Connecting-IP')?.trim();
+    if (!env.CONTACT_RATE_LIMITER || !clientIp) {
+      return json({ error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
+    }
+    try {
+      const { success } = await env.CONTACT_RATE_LIMITER.limit({ key: clientIp });
+      if (!success) return json({ error: 'Too many enquiries from this network. Please wait a minute and try again.' }, 429, allowedOrigin);
+    } catch {
+      return json({ error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
+    }
+
     let body: ContactPayload;
     try {
       const rawBody = await readBodyWithinLimit(request, 12_000);
@@ -118,11 +135,11 @@ export default {
         headers,
         signal: AbortSignal.timeout(10_000),
         body: JSON.stringify({
-        from: env.CONTACT_FROM_EMAIL,
-        to: [env.CONTACT_TO_EMAIL],
-        reply_to: email,
-        subject: `Website enquiry: ${safeSubject}`,
-        text: `Name: ${name}\nEmail: ${email}\nSubject: ${safeSubject}\n\nMessage:\n${message}`,
+          from: env.CONTACT_FROM_EMAIL,
+          to: [env.CONTACT_TO_EMAIL],
+          reply_to: email,
+          subject: `Website enquiry: ${safeSubject}`,
+          text: `Name: ${name}\nEmail: ${email}\nSubject: ${safeSubject}\n\nMessage:\n${message}`,
         }),
       });
     } catch {
@@ -139,10 +156,10 @@ export default {
         headers,
         signal: AbortSignal.timeout(10_000),
         body: JSON.stringify({
-        from: env.CONTACT_FROM_EMAIL,
-        to: [email],
-        subject: 'We received your message | Robin Technologies',
-        text: `Hello ${name},\n\nThank you for contacting Robin Technologies. We have received your enquiry about: ${safeSubject}.\n\nI will review your message and get back to you if a response is needed.\n\nRobin Technologies\nNairobi, Kenya · Remote worldwide`,
+          from: env.CONTACT_FROM_EMAIL,
+          to: [email],
+          subject: 'We received your message | Robin Technologies',
+          text: `Hello ${name},\n\nThank you for contacting Robin Technologies. We have received your enquiry about: ${safeSubject}.\n\nI will review your message and get back to you if a response is needed.\n\nRobin Technologies\nNairobi, Kenya · Remote worldwide`,
         }),
       });
     } catch {

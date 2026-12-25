@@ -8,6 +8,7 @@ const env = {
   RESEND_API_KEY: 'test-key',
   CONTACT_TO_EMAIL: 'owner@example.com',
   CONTACT_FROM_EMAIL: 'website@example.com',
+  CONTACT_RATE_LIMITER: { limit: async () => ({ success: true }) },
 };
 const validPayload = {
   name: 'Robin Mwaniki',
@@ -26,6 +27,7 @@ function request(payload = validPayload, options = {}) {
   const headers = new Headers({
     Origin: origin,
     'Content-Type': 'application/json',
+    'CF-Connecting-IP': '203.0.113.10',
     ...options.headers,
   });
   return new Request('https://worker.example/api/contact', {
@@ -60,7 +62,7 @@ describe('contact Worker request validation', () => {
     const oversizedChunk = new TextEncoder().encode('x'.repeat(12_001));
     const streamedRequest = new Request('https://worker.example/api/contact', {
       method: 'POST',
-      headers: { Origin: origin, 'Content-Type': 'application/json' },
+      headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.10' },
       body: new ReadableStream({
         start(controller) {
           controller.enqueue(oversizedChunk);
@@ -71,6 +73,30 @@ describe('contact Worker request validation', () => {
     });
     const response = await worker.fetch(streamedRequest, env);
     assert.equal(response.status, 413);
+  });
+
+  it('returns 429 and skips email delivery when the rate limit is exceeded', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const limitedEnv = { ...env, CONTACT_RATE_LIMITER: { limit: async () => ({ success: false }) } };
+    const response = await worker.fetch(request(), limitedEnv);
+    assert.equal(response.status, 429);
+    assert.equal(providerCalls, 0);
+  });
+
+  it('fails closed when the rate-limit service is unavailable', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const unavailableEnv = { ...env, CONTACT_RATE_LIMITER: { limit: async () => { throw new Error('rate limiter unavailable'); } } };
+    const response = await worker.fetch(request(), unavailableEnv);
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
   });
 
   it('rejects invalid field lengths without contacting the email provider', async () => {
@@ -101,7 +127,8 @@ describe('contact Worker request validation', () => {
       providerCalls += 1;
       return new Response('{}', { status: 200 });
     };
-    const response = await worker.fetch(request(), { ALLOWED_ORIGIN: origin });
+    const unconfiguredEnv = { ...env, RESEND_API_KEY: undefined, CONTACT_TO_EMAIL: undefined, CONTACT_FROM_EMAIL: undefined };
+    const response = await worker.fetch(request(), unconfiguredEnv);
     assert.equal(response.status, 503);
     assert.equal(providerCalls, 0);
   });
