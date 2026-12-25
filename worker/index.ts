@@ -92,7 +92,7 @@ export default {
       const { success } = await env.CONTACT_RATE_LIMITER.limit({ key: clientIp });
       if (!success) return json({ code: 'rate_limited', error: 'Too many enquiries from this network. Please wait a minute and try again.' }, 429, allowedOrigin);
     } catch {
-      return json({ error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
+      return json({ code: 'service_unavailable', error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
     }
 
     let body: ContactPayload;
