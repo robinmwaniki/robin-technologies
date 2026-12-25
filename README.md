@@ -66,3 +66,8 @@ The Worker sends the enquiry to the business inbox and then requests a visitor a
 ## Privacy and website terms
 
 The site includes plain-language privacy and website-terms sections linked from the footer. The privacy notice identifies Robin Technologies as the operating business name and clearly states that it is not a separately registered company and operates under its owner's own name. It describes the contact-form fields, processing purposes, Resend as the email delivery provider, possible processing outside Kenya, and the owner's 12-month enquiry-retention policy, subject to ongoing business needs and legal record-keeping obligations. Before enabling the live contact service, verify actual mailbox/provider retention and deletion practices against this notice. If analytics, non-essential cookies, or additional processors are introduced, update the notice and implement any required consent controls. The notices are plain-language information, not a substitute for Kenyan legal advice.
+
+
+## Pre-launch search indexing policy
+
+The site is intentionally marked `noindex, nofollow` while the owner reviews the website. `robots.txt` allows crawlers to read that page-level directive; blocking crawlers in robots.txt would prevent them from seeing the noindex instruction. Do not remove this protection until the owner explicitly approves launch and the canonical production domain is configured. At launch, remove the page-level noindex directive only after owner approval, add the canonical URL and sitemap, and verify the production search metadata. Keep `robots.txt` open unless a specific crawl exclusion is intentionally required. A robots.txt rule is not access control; protect any private preview at the hosting platform.

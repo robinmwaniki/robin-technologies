@@ -165,3 +165,12 @@ test('contact form reports accepted enquiry when visitor acknowledgement is unav
   await expect(page.getByRole('status')).toHaveText('Your enquiry was delivered to Robin Technologies, but the automatic confirmation email could not be sent.');
   await expect(page.getByLabel('Message')).toHaveValue('');
 });
+
+test('pre-launch site explicitly prevents search indexing', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  const robotsResponse = await page.request.get('/robots.txt');
+  expect(robotsResponse.ok()).toBe(true);
+  expect(await robotsResponse.text()).toContain('Allow: /');
+  expect(await robotsResponse.text()).not.toContain('Disallow: /');
+});
