@@ -1,4 +1,5 @@
 # Robin Technologies pre-launch crawler policy
-# Keep unpublished previews out of search indexes until the owner approves launch.
+# Crawlers must be able to read the page-level noindex directive.
+# This file is not access control; protect private previews at the hosting layer.
 User-agent: *
-Disallow: /
+Allow: /
