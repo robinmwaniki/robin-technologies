@@ -80,3 +80,46 @@
 .footer-legal{display:flex;gap:18px}
 .footer-legal a{text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:680px){.legal-section{padding-top:62px;padding-bottom:68px}.legal-content h2{font-size:36px}.footer-legal{gap:20px}}
+
+/* Atmospheric technology imagery: local-first styling with remote editorial photography. */
+.hero{
+  background-image:
+    linear-gradient(90deg,rgba(31,27,24,.98) 0%,rgba(31,27,24,.91) 43%,rgba(31,27,24,.58) 100%),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=82");
+  background-size:cover;
+  background-position:center 46%;
+}
+.hero-art{
+  background-image:
+    linear-gradient(135deg,rgba(31,27,24,.38),rgba(31,27,24,.72)),
+    url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=82");
+  background-size:cover;
+  background-position:center;
+}
+.approach{
+  background-image:
+    linear-gradient(90deg,rgba(31,27,24,.97),rgba(31,27,24,.91)),
+    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80");
+  background-size:cover;
+  background-position:center;
+}
+.projects-empty{
+  color:#fff;
+  border-color:#ffffff55;
+  background-image:
+    linear-gradient(90deg,rgba(25,22,20,.94),rgba(25,22,20,.78)),
+    url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center 48%;
+}
+.projects-empty .projects-index,
+.projects-empty h3,
+.projects-empty p,
+.projects-empty .dark-link{color:#fff}
+.projects-empty p{opacity:.82}
+.projects-empty .dark-link:hover{color:#f2a34d}
+@media(max-width:680px){
+  .hero{background-position:58% center}
+  .hero-art{background-position:center}
+  .projects-empty{background-position:56% center}
+}

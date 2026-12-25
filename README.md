@@ -71,3 +71,18 @@ The site includes plain-language privacy and website-terms sections linked from 
 ## Pre-launch search indexing policy
 
 The site is intentionally marked `noindex, nofollow` while the owner reviews the website. `robots.txt` allows crawlers to read that page-level directive; blocking crawlers in robots.txt would prevent them from seeing the noindex instruction. Do not remove this protection until the owner explicitly approves launch and the canonical production domain is configured. At launch, remove the page-level noindex directive only after owner approval, add the canonical URL and sitemap, and verify the production search metadata. Keep `robots.txt` open unless a specific crawl exclusion is intentionally required. A robots.txt rule is not access control; protect any private preview at the hosting platform.
+
+## Vercel frontend hosting
+
+The React/Vite frontend is compatible with Vercel as a static site. Import this repository into Vercel with:
+
+- Framework preset: Vite
+- Production branch: `main` (only after the owner approves production hosting)
+- Build command: `npm run build`
+- Output directory: `dist`
+- Install command: `npm install`
+- Environment variable: `VITE_CONTACT_API_URL` set to the deployed Cloudflare Worker contact endpoint, ending in `/api/contact`
+
+The root `vercel.json` supplies SPA fallback routing and conservative response headers. Vercel hosts only the frontend; the contact API remains a separate Cloudflare Worker and still requires its own Resend and Cloudflare configuration. Do not connect the repository to a production Vercel project or trigger the first deployment until the owner has approved hosting. Vercel creates production deployments from the configured production branch and preview deployments from other branches.
+
+A Vercel project was not found in the currently connected Vercel account when this configuration was added. The repository is prepared for import, but it has not been imported or deployed.
