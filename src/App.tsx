@@ -129,7 +129,7 @@ function App() {
           <div className="section-kicker">PRIVACY NOTICE</div>
           <div className="legal-content">
             <h2>How enquiries are handled.</h2>
-            <p className="legal-updated">Last updated: 24 December 2026</p>
+            <p className="legal-updated">Last updated: 25 December 2026</p>
             <h3>Who operates this website</h3>
             <p>Robin Technologies is the business name used by its owner for an independently operated technology business in Kenya. Robin Technologies is not a separately registered company and operates under its owner's own name. For privacy questions, contact <a href="mailto:robintechnologies254@gmail.com">robintechnologies254@gmail.com</a>.</p>
             <h3>Information you provide</h3>
