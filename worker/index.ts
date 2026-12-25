@@ -86,13 +86,13 @@ export default {
     // Fail closed if Cloudflare's rate-limit binding or trusted client IP is unavailable.
     const clientIp = request.headers.get('CF-Connecting-IP')?.trim();
     if (!env.CONTACT_RATE_LIMITER || !clientIp) {
-      return json({ error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
+      return json({ code: 'service_unavailable', error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
     }
     try {
       const { success } = await env.CONTACT_RATE_LIMITER.limit({ key: clientIp });
-      if (!success) return json({ error: 'Too many enquiries from this network. Please wait a minute and try again.' }, 429, allowedOrigin);
+      if (!success) return json({ code: 'rate_limited', error: 'Too many enquiries from this network. Please wait a minute and try again.' }, 429, allowedOrigin);
     } catch {
-      return json({ error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
+      return json({ code: 'service_unavailable', error: 'The enquiry service is temporarily unavailable. Please try again later.' }, 503, allowedOrigin);
     }
 
     let body: ContactPayload;
@@ -120,7 +120,7 @@ export default {
     if (message.length < 10 || message.length > 5000) return json({ error: 'Your message must be between 10 and 5,000 characters.' }, 400, allowedOrigin);
 
     if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL || !env.CONTACT_FROM_EMAIL) {
-      return json({ error: 'Email delivery is not configured yet.' }, 503, allowedOrigin);
+      return json({ code: 'email_not_configured', error: 'Email delivery is not configured yet.' }, 503, allowedOrigin);
     }
 
     const headers = {
@@ -143,10 +143,10 @@ export default {
         }),
       });
     } catch {
-      return json({ error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
+      return json({ code: 'email_delivery_failed', error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
     }
     if (!ownerEmail.ok) {
-      return json({ error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
+      return json({ code: 'email_delivery_failed', error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
     }
 
     let acknowledgement: Response;

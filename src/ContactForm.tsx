@@ -35,27 +35,44 @@ export default function ContactForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30_000),
       });
-      const result = await response.json().catch(() => ({})) as { error?: string; acknowledgement?: string };
+      const result = await response.json().catch(() => ({})) as {
+        code?: string;
+        error?: string;
+        acknowledgement?: string;
+      };
+
       if (!response.ok) {
-        if (response.status === 503) {
+        if (result.code === 'email_not_configured') {
           setState('unconfigured');
           setMessage('The email service is not configured yet. Please email robintechnologies254@gmail.com or contact us on WhatsApp.');
           return;
         }
-        throw new Error(result.error || 'We could not send your enquiry. Please try again.');
+        setState('error');
+        setMessage(result.error || 'We could not send your enquiry. Please try again later.');
+        return;
       }
+
       form.reset();
       setState('success');
-      setMessage(result.acknowledgement === 'not-sent' ? 'Your enquiry was delivered to Robin Technologies, but the automatic confirmation email could not be sent.' : 'Thank you. Your enquiry has been received and a confirmation email has been sent.');
+      setMessage(
+        result.acknowledgement === 'not-sent'
+          ? 'Your enquiry was delivered to Robin Technologies, but the automatic confirmation email could not be sent.'
+          : 'Thank you. Your enquiry has been received and a confirmation email has been sent.',
+      );
     } catch (error) {
       setState('error');
-      setMessage(error instanceof Error ? error.message : 'We could not send your enquiry. Please try again.');
+      if (error instanceof DOMException && error.name === 'TimeoutError') {
+        setMessage('We did not receive a response in time. Please check your email or WhatsApp before submitting again, to avoid sending a duplicate enquiry.');
+      } else {
+        setMessage('We could not reach the enquiry service. Please try again later or contact us by email or WhatsApp.');
+      }
     }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} aria-label="Send an enquiry to Robin Technologies" aria-busy={state === 'sending'}>
       <div className="form-row">
         <label>Name<input name="name" type="text" autoComplete="name" minLength={2} maxLength={100} required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
