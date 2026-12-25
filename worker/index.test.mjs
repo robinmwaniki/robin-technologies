@@ -84,6 +84,7 @@ describe('contact Worker request validation', () => {
     const limitedEnv = { ...env, CONTACT_RATE_LIMITER: { limit: async () => ({ success: false }) } };
     const response = await worker.fetch(request(), limitedEnv);
     assert.equal(response.status, 429);
+    assert.deepEqual(await response.json(), { code: 'rate_limited', error: 'Too many enquiries from this network. Please wait a minute and try again.' });
     assert.equal(providerCalls, 0);
   });
 
@@ -96,6 +97,7 @@ describe('contact Worker request validation', () => {
     const unavailableEnv = { ...env, CONTACT_RATE_LIMITER: { limit: async () => { throw new Error('rate limiter unavailable'); } } };
     const response = await worker.fetch(request(), unavailableEnv);
     assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { code: 'service_unavailable', error: 'The enquiry service is temporarily unavailable. Please try again later.' });
     assert.equal(providerCalls, 0);
   });
 
@@ -130,6 +132,7 @@ describe('contact Worker request validation', () => {
     const unconfiguredEnv = { ...env, RESEND_API_KEY: undefined, CONTACT_TO_EMAIL: undefined, CONTACT_FROM_EMAIL: undefined };
     const response = await worker.fetch(request(), unconfiguredEnv);
     assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { code: 'email_not_configured', error: 'Email delivery is not configured yet.' });
     assert.equal(providerCalls, 0);
   });
 });
@@ -143,6 +146,7 @@ describe('contact Worker email delivery', () => {
     };
     const response = await worker.fetch(request(), env);
     assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), { code: 'email_delivery_failed', error: 'The email provider could not accept your enquiry. Please try again later.' });
     assert.equal(providerCalls, 1);
   });
 
@@ -152,7 +156,9 @@ describe('contact Worker email delivery', () => {
     };
     const response = await worker.fetch(request(), env);
     assert.equal(response.status, 502);
-    assert.match((await response.json()).error, /email provider/i);
+    const result = await response.json();
+    assert.equal(result.code, 'email_delivery_failed');
+    assert.match(result.error, /email provider/i);
   });
 
   it('keeps the enquiry accepted when the visitor acknowledgement request throws', async () => {
