@@ -174,3 +174,8 @@ test('pre-launch site explicitly prevents search indexing', async ({ page }) => 
   expect(await robotsResponse.text()).toContain('Allow: /');
   expect(await robotsResponse.text()).not.toContain('Disallow: /');
 });
+
+test('page layout does not expose escaped newline markers as visible text', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).not.toContainText('\\n');
+});
