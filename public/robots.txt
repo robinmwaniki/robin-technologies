@@ -1,4 +1,4 @@
-# Robin Technologies crawler policy
-# The production sitemap will be declared after the canonical domain is confirmed.
+# Robin Technologies pre-launch crawler policy
+# Keep unpublished previews out of search indexes until the owner approves launch.
 User-agent: *
-Allow: /
+Disallow: /
