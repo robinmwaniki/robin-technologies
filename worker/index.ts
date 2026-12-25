@@ -146,7 +146,7 @@ export default {
       return json({ code: 'email_delivery_failed', error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
     }
     if (!ownerEmail.ok) {
-      return json({ error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
+      return json({ code: 'email_delivery_failed', error: 'The email provider could not accept your enquiry. Please try again later.' }, 502, allowedOrigin);
     }
 
     let acknowledgement: Response;
