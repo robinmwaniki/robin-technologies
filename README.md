@@ -18,6 +18,20 @@ Website for Robin Technologies, an independent technology business operating und
 
 The website uses the dark-background logo treatment as the preferred brand presentation. The current supplied mark is a low-resolution image reference; replace it with a clean standalone source before final launch.
 
+## Development workflow
+
+Pull requests targeting `develop` and `main` are verified with GitHub Actions. Push-triggered CI is limited to `main`; Vercel preview deployments are disabled to avoid Vercel build usage during development. Run the same core checks locally before opening a pull request:
+
+```bash
+npm install
+npm run typecheck
+npm run test:worker
+npm run build
+npm run check:bundle-size
+```
+
+The browser and Lighthouse checks run in CI after the browser engines are installed.
+
 ## Browser and accessibility tests
 
 Run the repeatable browser smoke tests with:
@@ -41,7 +55,7 @@ After `npm run build`, run `npm run check:bundle-size` to perform the same check
 
 ## Contact form (Cloudflare Worker + Resend)
 
-The contact form UI is included, and its API is intended to run separately as a Cloudflare Worker. The Worker has not been deployed or configured for production yet. No email credentials are stored in the browser or repository.
+The contact form UI is included, and its API runs separately as a Cloudflare Worker. The Worker has not yet been deployed or configured for production. No email credentials are stored in the browser or repository.
 
 ### Configure the Worker
 
@@ -74,15 +88,16 @@ The site is intentionally marked `noindex, nofollow` while the owner reviews the
 
 ## Vercel frontend hosting
 
-The React/Vite frontend is compatible with Vercel as a static site. Import this repository into Vercel with:
+The React/Vite frontend is connected to the Vercel project `robin-technologies` in the owner's Vercel account. The project uses:
 
 - Framework preset: Vite
-- Production branch: `main` (only after the owner approves production hosting)
-- Build command: `npm run build`
+- Production branch: `main`
+- Build command: `npm run build` (`tsc -b && vite build`)
 - Output directory: `dist`
 - Install command: `npm install`
-- Environment variable: `VITE_CONTACT_API_URL` set to the deployed Cloudflare Worker contact endpoint, ending in `/api/contact`
 
-The root `vercel.json` supplies SPA fallback routing and conservative response headers. Vercel hosts only the frontend; the contact API remains a separate Cloudflare Worker and still requires its own Resend and Cloudflare configuration. Do not connect the repository to a production Vercel project or trigger the first deployment until the owner has approved hosting. Vercel creates production deployments from the configured production branch and preview deployments from other branches.
+A production-target deployment was created from `main` on 2026-12-26 and completed successfully. The Vercel default alias is `https://robin-technologies.vercel.app`. **The website is not publicly launched:** Vercel Authentication (SSO) is enabled for all deployments, no custom domain is configured, and the page-level `noindex, nofollow` directive remains in place pending owner review and explicit launch approval.
 
-A Vercel project was not found in the currently connected Vercel account when this configuration was added. The repository is prepared for import, but it has not been imported or deployed.
+To avoid Vercel build usage and preview-related checks while developing, preview deployments are disabled at the Vercel project level and preview feedback is turned off. Development verification is handled by GitHub Actions; its workflow runs on pull requests targeting `develop` and `main`, while push-triggered CI is limited to `main`. Do not re-enable preview deployments or remove SSO protection without the owner's explicit approval.
+
+The root `vercel.json` supplies SPA fallback routing, immutable caching for `/assets/*`, and basic security headers. Vercel hosts only the frontend. The contact API remains a separate Cloudflare Worker and still requires its own Resend and Cloudflare production configuration. Set `VITE_CONTACT_API_URL` to the deployed Worker endpoint ending in `/api/contact` before a production frontend build that should use the live contact service.
