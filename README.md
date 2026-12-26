@@ -18,6 +18,20 @@ Website for Robin Technologies, an independent technology business operating und
 
 The website uses the dark-background logo treatment as the preferred brand presentation. The current supplied mark is a low-resolution image reference; replace it with a clean standalone source before final launch.
 
+## Development workflow
+
+Pull requests targeting `develop` and `main` are verified with GitHub Actions. Push-triggered CI is limited to `main`; Vercel preview deployments are disabled to avoid Vercel build usage during development. Run the same core checks locally before opening a pull request:
+
+```bash
+npm install
+npm run typecheck
+npm run test:worker
+npm run build
+npm run check:bundle-size
+```
+
+The browser and Lighthouse checks run in CI after the browser engines are installed.
+
 ## Browser and accessibility tests
 
 Run the repeatable browser smoke tests with:
