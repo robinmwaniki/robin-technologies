@@ -43,6 +43,29 @@ describe('contact Worker request validation', () => {
     assert.equal(response.status, 403);
   });
 
+  it('rejects unsupported content types before parsing the body', async () => {
+    const response = await worker.fetch(request(validPayload, { headers: { 'Content-Type': 'text/plain' } }), env);
+    assert.equal(response.status, 415);
+  });
+
+  it('answers approved CORS preflight requests without contacting the email provider', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request(undefined, { method: 'OPTIONS' }), env);
+    assert.equal(response.status, 204);
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
+    assert.equal(response.headers.get('Access-Control-Allow-Methods'), 'POST, OPTIONS');
+    assert.equal(providerCalls, 0);
+  });
+
+  it('rejects unapproved CORS preflight requests', async () => {
+    const response = await worker.fetch(request(undefined, { method: 'OPTIONS', headers: { Origin: 'https://attacker.example' } }), env);
+    assert.equal(response.status, 403);
+  });
+
   it('rejects unsupported methods', async () => {
     const response = await worker.fetch(request(undefined, { method: 'GET' }), env);
     assert.equal(response.status, 405);
@@ -98,6 +121,28 @@ describe('contact Worker request validation', () => {
     const response = await worker.fetch(request(), unavailableEnv);
     assert.equal(response.status, 503);
     assert.deepEqual(await response.json(), { code: 'service_unavailable', error: 'The enquiry service is temporarily unavailable. Please try again later.' });
+    assert.equal(providerCalls, 0);
+  });
+
+  it('fails closed when the rate-limit binding is missing', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request(), { ...env, CONTACT_RATE_LIMITER: undefined });
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
+  });
+
+  it('fails closed when the trusted client IP header is missing', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request(validPayload, { headers: { 'CF-Connecting-IP': '' } }), env);
+    assert.equal(response.status, 503);
     assert.equal(providerCalls, 0);
   });
 
