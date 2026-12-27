@@ -100,7 +100,11 @@ export default {
     try {
       const rawBody = await readBodyWithinLimit(request, 12_000);
       if (rawBody === null) return json({ error: 'The request is too large.' }, 413, allowedOrigin);
-      body = JSON.parse(rawBody) as ContactPayload;
+      const parsed: unknown = JSON.parse(rawBody);
+      if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+        return json({ error: 'A JSON object is required.' }, 400, allowedOrigin);
+      }
+      body = parsed as ContactPayload;
     } catch {
       return json({ error: 'A valid JSON request is required.' }, 400, allowedOrigin);
     }
