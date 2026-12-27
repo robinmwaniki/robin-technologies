@@ -16,7 +16,7 @@ Website for Robin Technologies, an independent technology business operating und
 - Sand: `#F0EDE6`
 - White: `#FFFFFF`
 
-The website uses the dark-background logo treatment as the preferred brand presentation. The current supplied mark is a low-resolution image reference; replace it with a clean standalone source before final launch.
+The website uses the approved dark-background brand treatment and the supplied high-resolution horizontal logo asset at `public/robin-technologies-logo.webp`. The standalone symbol in `public/robin-mark.svg` is used for compact brand applications.
 
 ## Development workflow
 
@@ -81,7 +81,6 @@ The Worker sends the enquiry to the business inbox and then requests a visitor a
 
 The site includes plain-language privacy and website-terms sections linked from the footer. The privacy notice identifies Robin Technologies as the operating business name and clearly states that it is not a separately registered company and operates under its owner's own name. It describes the contact-form fields, processing purposes, Resend as the email delivery provider, possible processing outside Kenya, the Cloudflare IP-based rate-limit protection, and the owner's 12-month enquiry-retention policy, subject to ongoing business needs and legal record-keeping obligations. Before enabling the live contact service, verify actual mailbox/provider retention and deletion practices against this notice. If analytics, non-essential cookies, or additional processors are introduced, update the notice and implement any required consent controls. The notices are plain-language information, not a substitute for Kenyan legal advice.
 
-
 ## Pre-launch search indexing policy
 
 The site is intentionally marked `noindex, nofollow` while the owner reviews the website. `robots.txt` allows crawlers to read that page-level directive; blocking crawlers in robots.txt would prevent them from seeing the noindex instruction. Do not remove this protection until the owner explicitly approves launch and the canonical production domain is configured. At launch, remove the page-level noindex directive only after owner approval, add the canonical URL and sitemap, and verify the production search metadata. Keep `robots.txt` open unless a specific crawl exclusion is intentionally required. A robots.txt rule is not access control; protect any private preview at the hosting platform.
@@ -100,4 +99,4 @@ A production-target deployment was created from `main` on 2026-12-26 and complet
 
 To avoid Vercel build usage and preview-related checks while developing, preview deployments are disabled at the Vercel project level and preview feedback is turned off. Development verification is handled by GitHub Actions; its workflow runs on pull requests targeting `develop` and `main`, while push-triggered CI is limited to `main`. Do not re-enable preview deployments or remove SSO protection without the owner's explicit approval.
 
-The root `vercel.json` supplies SPA fallback routing, immutable caching for `/assets/*`, and basic security headers. Vercel hosts only the frontend. The contact API remains a separate Cloudflare Worker and still requires its own Resend and Cloudflare production configuration. Set `VITE_CONTACT_API_URL` to the deployed Worker endpoint ending in `/api/contact` before a production frontend build that should use the live contact service.
+The root `vercel.json` supplies immutable caching for fingerprinted `/assets/*` files and baseline security headers. Unknown paths are served from the branded static `public/404.html` document, allowing Vercel to return an actual HTTP 404 response; the configuration intentionally does not use a catch-all SPA rewrite. Vercel hosts only the frontend. The contact API remains a separate Cloudflare Worker and still requires its own Resend and Cloudflare production configuration. Set `VITE_CONTACT_API_URL` to the deployed Worker endpoint ending in `/api/contact` before a production frontend build that should use the live contact service.
