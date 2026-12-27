@@ -34,6 +34,18 @@ test('privacy notice covers purpose, providers, retention, security and data-sub
     'Cloudflare processes the IP address and request metadata',
     'does not currently intentionally set advertising or analytics cookies',
     'request correction or deletion',
+    'right to access personal data held about you',
+    'object to all or part of its processing',
+    'correction of false or misleading data',
+    'deletion of false or misleading data',
+    'provided voluntarily',
+    'the form cannot be submitted',
+    'connecting IP address for its rate-limit protection',
+    'hosted by Vercel',
+    'Cloudflare receives the connecting IP address and request metadata',
+    'international-transfer safeguards and contractual terms',
+    'origin allow-list',
+    'server-side field validation',
     'robintechnologies254@gmail.com',
   ];
 
