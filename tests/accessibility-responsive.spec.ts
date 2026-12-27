@@ -166,6 +166,19 @@ test('contact form reports accepted enquiry when visitor acknowledgement is unav
   await expect(page.getByLabel('Message')).toHaveValue('');
 });
 
+test('pre-launch social metadata is present without inventing a canonical domain', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_KE');
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Robin Technologies');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Robin Technologies | Technology. Thoughtfully engineered.');
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /Engineering, creativity and emerging technology/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Robin Technologies | Technology. Thoughtfully engineered.');
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', /Engineering, creativity and emerging technology/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
 test('pre-launch site explicitly prevents search indexing', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
