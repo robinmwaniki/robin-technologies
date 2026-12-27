@@ -19,6 +19,23 @@ function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><img src="/robin-mark.svg" alt="" /></span>;
 }
 
+function NotFound() {
+  return (
+    <main className="not-found-page" id="main-content">
+      <a className="not-found-brand" href="/" aria-label="Robin Technologies home">
+        <img src="/robin-technologies-logo.webp" alt="Robin Technologies" />
+      </a>
+      <div className="not-found-content">
+        <p className="not-found-code">ERROR 404 <span aria-hidden="true">/</span> PAGE NOT FOUND</p>
+        <h1>This page doesn’t exist.</h1>
+        <p>The link may be incorrect, or the page may have moved. You can return to the homepage and continue exploring Robin Technologies.</p>
+        <a className="button button-copper" href="/">Back to homepage <ArrowUpRight size={17} /></a>
+      </div>
+      <span className="not-found-footer">ROBIN TECHNOLOGIES · TECHNOLOGY. THOUGHTFULLY ENGINEERED.</span>
+    </main>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -31,6 +48,10 @@ function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
+
+  if (window.location.pathname !== '/' && window.location.pathname !== '') {
+    return <NotFound />;
+  }
 
   return (
     <div className="site-shell">
