@@ -256,6 +256,8 @@ test('unknown URLs display an accessible branded not-found page with a working h
   await expect(page).toHaveTitle(/Robin Technologies/);
   await expect(page.getByRole('heading', { level: 1, name: 'This page doesn’t exist.' })).toBeVisible();
   await expect(page.getByText('ERROR 404')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Send us a message/ })).toHaveAttribute('href', 'mailto:robintechnologies254@gmail.com?subject=Website%20enquiry');
+  await expect(page.getByRole('link', { name: /chat with us on WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/254110628542');
 
   const brand = page.getByRole('link', { name: 'Robin Technologies home' });
   await expect(brand).toHaveAttribute('href', '/');
