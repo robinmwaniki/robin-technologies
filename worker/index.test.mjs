@@ -71,6 +71,25 @@ describe('contact Worker request validation', () => {
     assert.equal(response.status, 405);
   });
 
+  it('rejects media types that merely contain application/json as a substring', async () => {
+    const invalidTypes = ['application/jsonp', 'text/application/json'];
+    for (const contentType of invalidTypes) {
+      const response = await worker.fetch(request(validPayload, { headers: { 'Content-Type': contentType } }), env);
+      assert.equal(response.status, 415, contentType);
+    }
+  });
+
+  it('accepts application/json with a charset parameter', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request(validPayload, { headers: { 'Content-Type': 'Application/JSON; charset=utf-8' } }), env);
+    assert.equal(response.status, 200);
+    assert.equal(providerCalls, 2);
+  });
+
   it('rejects malformed JSON', async () => {
     const response = await worker.fetch(request(undefined, { rawBody: '{invalid' }), env);
     assert.equal(response.status, 400);

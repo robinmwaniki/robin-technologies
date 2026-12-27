@@ -80,7 +80,8 @@ export default {
       });
     }
     if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405, null);
-    if (!request.headers.get('Content-Type')?.toLowerCase().includes('application/json')) return json({ error: 'Content-Type must be application/json.' }, 415, allowedOrigin);
+    const contentType = request.headers.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase();
+    if (contentType !== 'application/json') return json({ error: 'Content-Type must be application/json.' }, 415, allowedOrigin);
     if (!origin || !allowedOrigin || origin !== allowedOrigin) return json({ error: 'Request origin is not allowed.' }, 403, null);
 
     // Fail closed if Cloudflare's rate-limit binding or trusted client IP is unavailable.
