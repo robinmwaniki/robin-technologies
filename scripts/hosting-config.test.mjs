@@ -30,7 +30,7 @@ test('the branded static 404 document is included in the production output', asy
   for (const html of [source404, built404]) {
     assert.match(html, /<html lang="en">/);
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-    assert.match(html, /<h1>This page doesn’t exist\.<\/h1>/);
+    assert.match(html, /<h1\b[^>]*>This page doesn’t exist\.<\/h1>/);
     assert.match(html, /href="mailto:robintechnologies254@gmail\.com\?subject=Website%20enquiry"/);
     assert.match(html, /href="https:\/\/wa\.me\/254110628542"/);
     assert.match(html, /href="\/">Back to homepage/);
