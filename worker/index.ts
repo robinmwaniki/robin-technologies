@@ -20,6 +20,19 @@ interface ContactPayload {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const allowedSubjects = new Set([
+  'Software engineering',
+  'Artificial intelligence',
+  'Cybersecurity',
+  'Cloud and infrastructure',
+  'IT consulting',
+  'Web or mobile application',
+  'Digital product or innovation',
+  'Business automation',
+  'Careers or partnership',
+  'Other enquiry',
+]);
+
 async function readBodyWithinLimit(request: Request, limit: number): Promise<string | null> {
   if (!request.body) return '';
   const reader = request.body.getReader();
