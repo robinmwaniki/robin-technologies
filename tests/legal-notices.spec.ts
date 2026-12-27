@@ -33,7 +33,7 @@ test('privacy notice covers purpose, providers, retention, security and data-sub
     'five requests per 60 seconds',
     'Cloudflare processes the IP address and request metadata',
     'does not currently intentionally set advertising or analytics cookies',
-    'request correction or deletion',
+    'request correction of false or misleading data',
     'to access personal data held about you',
     'object to all or part of its processing',
     'correction of false or misleading data',
