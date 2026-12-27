@@ -248,3 +248,30 @@ test('supplied horizontal brand logo loads and scales correctly across desktop a
     height: Math.round(image.getBoundingClientRect().height),
   }))).toEqual({ width: 175, height: 30 });
 });
+
+
+test('unknown URLs display an accessible branded not-found page with a working home link', async ({ page }) => {
+  await page.goto('/this-page-does-not-exist');
+
+  await expect(page).toHaveTitle(/Robin Technologies/);
+  await expect(page.getByRole('heading', { level: 1, name: 'This page doesn’t exist.' })).toBeVisible();
+  await expect(page.getByText('ERROR 404')).toBeVisible();
+
+  const brand = page.getByRole('link', { name: 'Robin Technologies home' });
+  await expect(brand).toHaveAttribute('href', '/');
+  await expect(brand.locator('img')).toHaveAttribute('src', '/robin-technologies-logo.webp');
+
+  await page.getByRole('link', { name: 'Back to homepage' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('heading', { name: /Ideas into impact/ })).toBeVisible();
+});
+
+test('not-found page has no automatically detectable WCAG 2.2 A/AA violations', async ({ page }) => {
+  await page.goto('/unknown-route-for-accessibility-check');
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+});
