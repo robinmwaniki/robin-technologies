@@ -90,6 +90,14 @@ describe('contact Worker request validation', () => {
     assert.equal(providerCalls, 2);
   });
 
+  it('rejects valid JSON values that are not contact objects', async () => {
+    for (const rawBody of ['null', '[]', '"hello"', '42', 'true']) {
+      const response = await worker.fetch(request(undefined, { rawBody }), env);
+      assert.equal(response.status, 400, rawBody);
+      assert.deepEqual(await response.json(), { error: 'A JSON object is required.' });
+    }
+  });
+
   it('rejects malformed JSON', async () => {
     const response = await worker.fetch(request(undefined, { rawBody: '{invalid' }), env);
     assert.equal(response.status, 400);
