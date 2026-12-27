@@ -213,3 +213,38 @@ test('privacy notice and website terms are reachable and expose their key disclo
   await expect(terms).toContainText('Submitting the contact form does not create a client, employment, partnership or other contractual relationship');
   await expect(terms).toContainText('applicable laws of Kenya');
 });
+
+test('supplied horizontal brand logo loads and scales correctly across desktop and mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  const headerLogo = page.locator('.site-header .brand-logo');
+  const footerLogo = page.locator('.site-footer .brand-logo');
+
+  for (const logo of [headerLogo, footerLogo]) {
+    await expect(logo).toHaveAttribute('src', '/robin-technologies-logo.webp');
+    await expect(logo).toHaveAttribute('alt', 'Robin Technologies');
+    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  }
+
+  await expect.poll(() => headerLogo.evaluate((image: HTMLImageElement) => ({
+    width: Math.round(image.getBoundingClientRect().width),
+    height: Math.round(image.getBoundingClientRect().height),
+  }))).toEqual({ width: 236, height: 42 });
+
+  await expect.poll(() => footerLogo.evaluate((image: HTMLImageElement) => ({
+    width: Math.round(image.getBoundingClientRect().width),
+    height: Math.round(image.getBoundingClientRect().height),
+  }))).toEqual({ width: 205, height: 34 });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => headerLogo.evaluate((image: HTMLImageElement) => ({
+    width: Math.round(image.getBoundingClientRect().width),
+    height: Math.round(image.getBoundingClientRect().height),
+  }))).toEqual({ width: 170, height: 29 });
+
+  await expect.poll(() => footerLogo.evaluate((image: HTMLImageElement) => ({
+    width: Math.round(image.getBoundingClientRect().width),
+    height: Math.round(image.getBoundingClientRect().height),
+  }))).toEqual({ width: 175, height: 30 });
+});
