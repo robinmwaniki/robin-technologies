@@ -10,7 +10,8 @@
     "typecheck": "tsc -b --pretty",
     "test:worker": "node --experimental-strip-types --test worker/index.test.mjs",
     "test:e2e": "playwright test",
-    "check:bundle-size": "node scripts/check-bundle-size.mjs"
+    "check:bundle-size": "node scripts/check-bundle-size.mjs",
+    "test:hosting-config": "node --test scripts/hosting-config.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
