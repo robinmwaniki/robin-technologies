@@ -176,6 +176,18 @@ describe('contact Worker request validation', () => {
     assert.equal(providerCalls, 0);
   });
 
+  it('rejects subjects that are not offered by the contact form', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request({ ...validPayload, subject: 'Arbitrary subject with extra text' }), env);
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { error: 'Choose a valid enquiry subject.' });
+    assert.equal(providerCalls, 0);
+  });
+
   it('silently accepts honeypot submissions without sending email', async () => {
     let providerCalls = 0;
     globalThis.fetch = async () => {
