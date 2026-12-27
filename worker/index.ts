@@ -117,7 +117,7 @@ export default {
 
     if (name.length < 2 || name.length > 100) return json({ error: 'Enter a name between 2 and 100 characters.' }, 400, allowedOrigin);
     if (email.length > 254 || !emailPattern.test(email)) return json({ error: 'Enter a valid email address.' }, 400, allowedOrigin);
-    if (subject.length < 2 || subject.length > 120) return json({ error: 'Choose a valid enquiry subject.' }, 400, allowedOrigin);
+    if (!allowedSubjects.has(subject)) return json({ error: 'Choose a valid enquiry subject.' }, 400, allowedOrigin);
     if (message.length < 10 || message.length > 5000) return json({ error: 'Your message must be between 10 and 5,000 characters.' }, 400, allowedOrigin);
 
     if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL || !env.CONTACT_FROM_EMAIL) {
