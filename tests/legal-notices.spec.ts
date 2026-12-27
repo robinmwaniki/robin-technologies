@@ -28,7 +28,7 @@ test('privacy notice covers purpose, providers, retention, security and data-sub
     'optional acknowledgement email',
     'may process data outside Kenya',
     'up to 12 months from receipt',
-    'provider-held message or delivery data',
+    'may retain limited message or delivery data',
     'connecting IP address',
     'five requests per 60 seconds',
     'Cloudflare processes the IP address and request metadata',
