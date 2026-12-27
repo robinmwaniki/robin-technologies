@@ -179,3 +179,24 @@ test('page layout does not expose escaped newline markers as visible text', asyn
   await page.goto('/');
   await expect(page.locator('body')).not.toContainText('\\n');
 });
+
+
+test('privacy notice and website terms are reachable and expose their key disclosures', async ({ page }) => {
+  await page.goto('/');
+
+  const privacy = page.locator('#privacy');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();
+  await expect(page).toHaveURL(/#privacy$/);
+  await expect(privacy.getByRole('heading', { name: 'How enquiries are handled.' })).toBeVisible();
+  await expect(privacy).toContainText('not a separately registered company');
+  await expect(privacy).toContainText('up to 12 months from receipt');
+  await expect(privacy).toContainText('five requests per 60 seconds');
+  await expect(privacy).toContainText('does not currently intentionally set advertising or analytics cookies');
+
+  const terms = page.locator('#terms');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Terms' }).click();
+  await expect(page).toHaveURL(/#terms$/);
+  await expect(terms.getByRole('heading', { name: 'Using this website.' })).toBeVisible();
+  await expect(terms).toContainText('Submitting the contact form does not create a client, employment, partnership or other contractual relationship');
+  await expect(terms).toContainText('applicable laws of Kenya');
+});
