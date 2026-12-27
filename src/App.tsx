@@ -37,8 +37,7 @@ function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="#top" onClick={closeMenu}>
-          <BrandMark />
-          <span className="brand-wordmark"><strong>ROBIN</strong><span>TECHNOLOGIES</span></span>
+          <img className="brand-logo" src="/robin-technologies-logo.webp" alt="Robin Technologies" />
         </a>
         <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -174,7 +173,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="site-footer"><a className="brand footer-brand" href="#top"><BrandMark /><span className="brand-wordmark"><strong>ROBIN</strong><span>TECHNOLOGIES</span></span></a><span>Technology. Thoughtfully engineered.</span><nav className="footer-legal" aria-label="Legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav><span>© {new Date().getFullYear()} Robin Technologies</span></footer>
+      <footer className="site-footer"><a className="brand footer-brand" href="#top"><img className="brand-logo" src="/robin-technologies-logo.webp" alt="Robin Technologies" /></a><span>Technology. Thoughtfully engineered.</span><nav className="footer-legal" aria-label="Legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav><span>© {new Date().getFullYear()} Robin Technologies</span></footer>
     </div>
   );
 }
