@@ -29,7 +29,14 @@ function NotFound() {
         <p className="not-found-code">ERROR 404 <span aria-hidden="true">/</span> PAGE NOT FOUND</p>
         <h1>This page doesn’t exist.</h1>
         <p>The link may be incorrect, or the page may have moved. You can return to the homepage and continue exploring Robin Technologies.</p>
-        <a className="button button-copper" href="/">Back to homepage <ArrowUpRight size={17} /></a>
+        <div className="not-found-actions">
+          <a className="button button-copper" href="/">Back to homepage <ArrowUpRight size={17} /></a>
+          <div className="not-found-help">
+            <p>Need help finding something?</p>
+            <a href="mailto:robintechnologies254@gmail.com?subject=Website%20enquiry">Send us a message <ArrowUpRight size={15} /></a>
+            <span>or <a href="https://wa.me/254110628542" target="_blank" rel="noreferrer">chat with us on WhatsApp</a></span>
+          </div>
+        </div>
       </div>
       <span className="not-found-footer">ROBIN TECHNOLOGIES · TECHNOLOGY. THOUGHTFULLY ENGINEERED.</span>
     </main>
