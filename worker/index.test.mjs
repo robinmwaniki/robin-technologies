@@ -124,6 +124,28 @@ describe('contact Worker request validation', () => {
     assert.equal(providerCalls, 0);
   });
 
+  it('fails closed when the rate-limit binding is missing', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request(), { ...env, CONTACT_RATE_LIMITER: undefined });
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
+  });
+
+  it('fails closed when the trusted client IP header is missing', async () => {
+    let providerCalls = 0;
+    globalThis.fetch = async () => {
+      providerCalls += 1;
+      return new Response('{}', { status: 200 });
+    };
+    const response = await worker.fetch(request(validPayload, { headers: { 'CF-Connecting-IP': '' } }), env);
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
+  });
+
   it('rejects invalid field lengths without contacting the email provider', async () => {
     let providerCalls = 0;
     globalThis.fetch = async () => {
