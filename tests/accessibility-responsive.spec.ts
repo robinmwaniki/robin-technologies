@@ -26,8 +26,10 @@ test('mobile navigation opens, closes with Escape and follows selected links', a
   await toggle.click();
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Close navigation' })).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Services' }).focus();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Services' }).click();
   await expect(page).toHaveURL(/#services$/);
