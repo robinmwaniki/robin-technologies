@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Audit installed dependency tree for high and critical vulnerabilities
+        run: npm audit --audit-level=high
+
       - name: Run TypeScript checks
         run: npm run typecheck
 
