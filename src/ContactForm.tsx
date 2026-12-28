@@ -39,6 +39,7 @@ export default function ContactForm() {
       });
       const result = await response.json().catch(() => ({})) as {
         code?: string;
+        ok?: boolean;
         error?: string;
         acknowledgement?: string;
       };
@@ -51,6 +52,12 @@ export default function ContactForm() {
         }
         setState('error');
         setMessage(result.error || 'We could not send your enquiry. Please try again later.');
+        return;
+      }
+
+      if (result.ok !== true || !['sent', 'not-sent'].includes(result.acknowledgement ?? '')) {
+        setState('error');
+        setMessage('The enquiry service returned an unexpected response. Please contact us by email or WhatsApp before trying again.');
         return;
       }
 
