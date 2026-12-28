@@ -17,6 +17,9 @@ test('all routes receive baseline browser security headers', () => {
   assert.equal(headerFor('X-Content-Type-Options', '/(.*)'), 'nosniff');
   assert.equal(headerFor('Referrer-Policy', '/(.*)'), 'strict-origin-when-cross-origin');
   assert.equal(headerFor('X-Frame-Options', '/(.*)'), 'DENY');
+  assert.equal(headerFor('Permissions-Policy', '/(.*)'), 'camera=(), microphone=(), geolocation=()');
+  assert.equal(headerFor('X-Permitted-Cross-Domain-Policies', '/(.*)'), 'none');
+  assert.equal(headerFor('Cross-Origin-Opener-Policy', '/(.*)'), 'same-origin');
 });
 
 test('Vercel does not rewrite unknown paths to the SPA entry document', () => {
