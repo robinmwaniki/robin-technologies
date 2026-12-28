@@ -277,3 +277,30 @@ test('not-found page has no automatically detectable WCAG 2.2 A/AA violations', 
 
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 });
+
+
+test('contact form does not report delivery when a successful HTTP response has an invalid body', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ acknowledgement: 'sent' }),
+  }));
+  await page.goto('/');
+  await completeContactForm(page);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('status')).toHaveText('The enquiry service returned an unexpected response. Please contact us by email or WhatsApp before trying again.');
+  await expect(page.getByLabel('Message')).toHaveValue('I would like to discuss a software project.');
+});
+
+test('contact form confirms delivery only when the Worker returns its success contract', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ ok: true, acknowledgement: 'sent' }),
+  }));
+  await page.goto('/');
+  await completeContactForm(page);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('status')).toHaveText('Thank you. Your enquiry has been received and a confirmation email has been sent.');
+  await expect(page.getByLabel('Message')).toHaveValue('');
+});
